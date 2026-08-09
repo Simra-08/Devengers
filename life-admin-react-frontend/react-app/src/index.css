@@ -1,0 +1,419 @@
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap");
+
+:root {
+  /* ---- Color tokens ---- */
+  --ink-950: #0b0e14;
+  --ink-900: #12161f;
+  --ink-800: #1b202c;
+  --ink-line: #2a3040;
+
+  --paper: #f5f1e8;
+  --paper-dim: #eae4d3;
+  --paper-line: #ddd3b8;
+
+  --stamp-amber: #c9812b;
+  --stamp-amber-soft: #f0d9b5;
+  --stamp-red: #b33a3a;
+  --stamp-red-soft: #f0c9c2;
+  --ledger-green: #4b7a62;
+  --ledger-green-soft: #cfe0d5;
+
+  --ink-text: #e9e6dd;
+  --ink-text-dim: #9aa1b2;
+  --paper-text: #24211b;
+  --paper-text-dim: #6b6656;
+
+  /* ---- Type tokens ---- */
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: radial-gradient(120% 100% at 50% -10%, #1a2030 0%, var(--ink-950) 55%);
+  color: var(--ink-text);
+  font-family: var(--font-body);
+  min-height: 100vh;
+}
+
+.app {
+  width: 88%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding-bottom: 60px;
+}
+
+/* ============================
+   Header / hero
+============================ */
+
+.hero {
+  position: relative;
+  padding: 72px 0 56px;
+  overflow: hidden;
+}
+
+.hero-glow {
+  position: absolute;
+  inset: -20% -10% auto -10%;
+  height: 420px;
+  background: radial-gradient(closest-side, rgba(201, 129, 43, 0.16), transparent 70%);
+  filter: blur(10px);
+  pointer-events: none;
+}
+
+.hero-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 22px;
+}
+
+.hero h1 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(34px, 5vw, 54px);
+  line-height: 1.08;
+  max-width: 720px;
+  color: var(--ink-text);
+}
+
+.hero p {
+  margin-top: 16px;
+  max-width: 520px;
+  color: var(--ink-text-dim);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+/* ============================
+   Upload / intake tray
+============================ */
+
+.upload-section {
+  margin-bottom: 34px;
+}
+
+.intake-tray {
+  border: 1px dashed var(--ink-line);
+  border-radius: 18px;
+  padding: 40px;
+  text-align: center;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent);
+}
+
+.intake-tray h2 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 22px;
+  margin-bottom: 6px;
+}
+
+.intake-tray > p {
+  color: var(--ink-text-dim);
+  font-size: 14px;
+  margin-bottom: 22px;
+}
+
+.upload-button,
+.analyze-button {
+  display: inline-block;
+  padding: 12px 20px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  font-family: var(--font-body);
+  font-size: 14px;
+}
+
+.upload-button {
+  background: var(--ink-800);
+  color: var(--ink-text);
+  border: 1px solid var(--ink-line);
+}
+
+.analyze-button {
+  background: var(--stamp-amber);
+  color: #201400;
+  margin-left: 8px;
+}
+
+.analyze-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.selected-file {
+  margin-top: 14px;
+  color: var(--ink-text-dim);
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+
+.upload-status {
+  margin-top: 12px;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+/* ============================
+   AI summary
+============================ */
+
+.summary-section {
+  margin-bottom: 34px;
+}
+
+.summary-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.summary-header h2 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 22px;
+}
+
+.summary-button {
+  border: 1px solid var(--ink-line);
+  background: var(--ink-800);
+  color: var(--ink-text);
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.summary-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.ai-summary {
+  background: var(--paper);
+  color: var(--paper-text);
+  border-radius: 14px;
+  padding: 22px;
+  min-height: 60px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.ai-summary .summary-item {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--paper-line);
+}
+
+.ai-summary .summary-item span.label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--paper-text-dim);
+  margin-bottom: 3px;
+}
+
+/* ============================
+   Counts
+============================ */
+
+.counts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 34px;
+}
+
+.count-card {
+  background: var(--ink-800);
+  border: 1px solid var(--ink-line);
+  border-radius: 14px;
+  padding: 20px;
+}
+
+.count-card .count-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--ink-text-dim);
+  margin-bottom: 6px;
+}
+
+.count-card .count-value {
+  font-family: var(--font-display);
+  font-size: 34px;
+  font-weight: 600;
+}
+
+.count-today .count-value {
+  color: var(--stamp-red);
+}
+.count-upcoming .count-value {
+  color: var(--stamp-amber);
+}
+.count-overdue .count-value {
+  color: var(--stamp-red);
+}
+
+/* ============================
+   Tasks
+============================ */
+
+.tasks-section {
+  background: transparent;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.section-header h2 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 22px;
+}
+
+.refresh-button {
+  border: 1px solid var(--ink-line);
+  background: var(--ink-800);
+  color: var(--ink-text);
+  padding: 9px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.task-grid {
+  display: grid;
+  gap: 14px;
+}
+
+/* index-card look, layered on top of the SpotlightCard glow wrapper */
+.task-card {
+  background: var(--paper) !important;
+  border: 1px solid var(--paper-line) !important;
+  border-radius: 14px !important;
+  padding: 22px !important;
+  color: var(--paper-text);
+}
+
+.task-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.task-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 18px;
+}
+
+.stamp {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 5px 9px;
+  border-radius: 5px;
+  border: 1.5px solid currentColor;
+  transform: rotate(-3deg);
+  white-space: nowrap;
+}
+
+.stamp-high {
+  color: var(--stamp-red);
+}
+.stamp-medium {
+  color: var(--stamp-amber);
+}
+.stamp-low {
+  color: var(--ledger-green);
+}
+
+.task-description {
+  color: var(--paper-text-dim);
+  margin-top: 10px;
+  line-height: 1.5;
+  font-size: 14px;
+}
+
+.task-info {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 16px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--paper-text-dim);
+}
+
+.task-actions {
+  margin-top: 18px;
+}
+
+.complete-button {
+  border: none;
+  background: var(--ink-950);
+  color: var(--paper);
+  padding: 9px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--ink-text-dim);
+  border: 1px dashed var(--ink-line);
+  border-radius: 16px;
+}
+
+.empty-state h3 {
+  font-family: var(--font-display);
+  color: var(--ink-text);
+  margin-bottom: 6px;
+}
+
+/* ============================
+   Mobile
+============================ */
+
+@media (max-width: 700px) {
+  .app {
+    width: 92%;
+  }
+  .counts {
+    grid-template-columns: 1fr;
+  }
+  .summary-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .task-top {
+    flex-direction: column;
+  }
+}

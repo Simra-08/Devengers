@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Life Admin Autopilot
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+
+</head>
+
+
+<body>
+
+
+<header class="header">
+
+    <div>
+
+        <div class="brand">
+            LIFE ADMIN AUTOPILOT
+        </div>
+
+        <h1>
+            Your life, automatically organized.
+        </h1>
+
+        <p>
+            Upload notices, bills, emails and documents.
+            AI turns them into actionable tasks.
+        </p>
+
+    </div>
+
+</header>
+
+
+<main>
+
+
+<!-- ==================================
+     Upload
+================================== -->
+
+<section class="upload-section">
+
+    <div class="upload-box">
+
+        <div class="upload-icon">
+            📄
+        </div>
+
+        <h2>
+            Drop your information here
+        </h2>
+
+        <p>
+            Upload PDF, JPG, PNG or WEBP files.
+        </p>
+
+
+        <input
+            type="file"
+            id="fileInput"
+            accept=".pdf,.png,.jpg,.jpeg,.webp"
+            hidden
+        >
+
+
+        <label
+            for="fileInput"
+            class="upload-button"
+        >
+            Choose File
+        </label>
+
+
+        <button
+            id="analyzeButton"
+            class="analyze-button"
+        >
+            ✨ Analyze with AI
+        </button>
+
+
+        <div id="selectedFile">
+            No file selected
+        </div>
+
+
+        <div id="uploadStatus"></div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ==================================
+     AI Summary
+================================== -->
+
+<section class="summary-section">
+
+    <div class="summary-header">
+
+        <div>
+
+            <p class="eyebrow">
+                AI DAILY BRIEF
+            </p>
+
+            <h2>
+                Good morning 👋
+            </h2>
+
+        </div>
+
+        <button
+            id="summaryButton"
+            class="summary-button"
+        >
+            ✨ Generate AI Summary
+        </button>
+
+    </div>
+
+
+    <div
+        id="aiSummary"
+        class="ai-summary"
+    >
+
+        <div>
+            Your AI daily brief will appear here.
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ==================================
+     Counts
+================================== -->
+
+<section class="summary">
+
+    <div class="summary-card">
+
+        <div class="summary-icon">
+            🔴
+        </div>
+
+        <div>
+
+            <h3>
+                Today
+            </h3>
+
+            <span id="todayCount">
+                0
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <div class="summary-card">
+
+        <div class="summary-icon">
+            🟠
+        </div>
+
+        <div>
+
+            <h3>
+                Upcoming
+            </h3>
+
+            <span id="upcomingCount">
+                0
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <div class="summary-card">
+
+        <div class="summary-icon">
+            ⚠️
+        </div>
+
+        <div>
+
+            <h3>
+                Overdue
+            </h3>
+
+            <span id="overdueCount">
+                0
+            </span>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ==================================
+     Tasks
+================================== -->
+
+<section class="tasks-section">
+
+
+    <div class="section-header">
+
+        <div>
+
+            <p class="eyebrow">
+                YOUR ACTIONS
+            </p>
+
+            <h2>
+                Tasks
+            </h2>
+
+        </div>
+
+
+        <button
+            id="refreshButton"
+        >
+            ↻ Refresh
+        </button>
+
+    </div>
+
+
+    <div
+        id="tasksContainer"
+    ></div>
+
+
+</section>
+
+
+</main>
+
+
+<script
+    src="script.js"
+></script>
+
+</body>
+
+</html>
